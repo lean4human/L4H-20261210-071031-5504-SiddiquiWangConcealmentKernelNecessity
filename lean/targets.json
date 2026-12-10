@@ -24,6 +24,30 @@
           "value": "定理 III.6 表明，伴随核相同的信道遮蔽同样的测量对。逆命题问，知道一个信道遮蔽的全部测量对，是否足以恢复其输出统计无法区分的厄米方向。"
         }
       },
+      "review": {
+        "boundary_cases": "单结果和不同结果数纳入同一量化。正维输出的空结果族不满足归一化。零维可作为代数边界沿用同一公式。",
+        "correspondence": {
+          "conclusion": "两个海森堡伴随在共同输出厄米空间上的核作为集合相等。",
+          "correspondence": "定理 II.3 说明对每个信道，完备输入族上的统计匹配等价于相应效应的伴随像相等。第 45–58 行固定论文在充分性定理后提出的必要性。",
+          "definitions": "§II.A–B 定义有限维 CPTP 信道、厄米伴随核、层析完备、POVM、相容和精确统计遮蔽。Target 第 6–43 行给出对应矩阵定义。",
+          "hypotheses": "两个有限维信道共享输出，各有保迹 Kraus 表示和完整输入层析，对任意有限结果集上的有效 POVM 对具有相同遮蔽状态。",
+          "reviewer": "site-review-UN5pmNFsmSfOO7hZ-__xtU8Do_jysJrppX2adAH67EM",
+          "scope": "精确、单次、有限维且有限结果的设置。高维正回缩存在性及辅助系统、测试器或多次使用属于另行定位的问题。",
+          "source_statement": "arXiv:2607.11762v2 第 6 页 §III.C，定理 III.6 证明后的段落，问伴随核相同是否为遮蔽等价的必要条件。"
+        },
+        "dependencies": "Target 只导入 Mathlib。原文对应使用 Remark II.1、Definition II.2、Theorem II.3 和 §III.C。引用否证使用固定 TrureTuring 声明及 dual_kraus。",
+        "domains": "有限维复矩阵表示输入及共同输出空间，矩形 Kraus 矩阵从各自输入到输出，两个结果类型均有限，层析张成取实数域。",
+        "evidence": {
+          "audit_sha256": "ba15b38417b3c96a208a595d197eff253df6ca628b10003556e49ac67d0d0f2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b77c38a7ec9eca20269e4a4834d716fc7316db645e110bffd48742fa51ed3ef"
+        },
+        "nonvacuity": "恒等信道给出合法归一化数据，上游反例用两条量子比特信道和全体密度矩阵，使全部 POVM 对上的遮蔽等价确实成立。",
+        "preparer": "site-publication-8d317d7d432f0bcf0695e3bade695f1b6c74b1f7",
+        "reviewer": "site-review-UN5pmNFsmSfOO7hZ-__xtU8Do_jysJrppX2adAH67EM",
+        "source_sha256": "389eb9c359d43362e8e9e87e79206800bb5ee861e39e7cb631722e6dd77d84a8",
+        "target_digest": "cb73a19d38a6eb3d29e2e05972ce7a1e5b4094fc45f12b22a468524f0181c86d"
+      },
       "source": {
         "authors": [
           "Mohd Asad Siddiqui",
@@ -35,7 +59,7 @@
         "revision": "8d317d7d432f0bcf0695e3bade695f1b6c74b1f7",
         "sha256": "389eb9c359d43362e8e9e87e79206800bb5ee861e39e7cb631722e6dd77d84a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb73a19d38a6eb3d29e2e05972ce7a1e5b4094fc45f12b22a468524f0181c86d"
     }
   }
