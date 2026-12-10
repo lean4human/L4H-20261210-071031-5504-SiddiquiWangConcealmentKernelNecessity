@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal E_i:\\mathcal L(H_{\\mathrm{in},i})\\to\\mathcal L(H_{\\mathrm{out}})$ for $i=1,2$ be quantum channels with a common finite-dimensional complex output space.",
+      "id": "channels",
+      "lean_fragment": "  ∀ (din₁ din₂ dout : ℕ) (κ₁ κ₂ : Type) [Fintype κ₁] [Fintype κ₂]\n    (K₁ : κ₁ → Matrix (Fin dout) (Fin din₁) ℂ)\n    (K₂ : κ₂ → Matrix (Fin dout) (Fin din₂) ℂ),\n    (∑ j, (K₁ j)ᴴ * K₁ j) = 1 → (∑ j, (K₂ j)ᴴ * K₂ j) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An input state is a positive semidefinite matrix with trace one. The family $\\mathcal T_i$ is tomographically complete when its real linear span equals $\\operatorname{Herm}(H_{\\mathrm{in},i})$.",
+      "id": "input-tomography",
+      "lean_fragment": "def concealmentKernelTomography {d : ℕ} (T : Set (Matrix (Fin d) (Fin d) ℂ)) : Prop :=\n  (∀ ρ ∈ T, ρ.PosSemidef ∧ trace ρ = 1) ∧\n    Submodule.span ℝ T = selfAdjoint.submodule ℝ (Matrix (Fin d) (Fin d) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A POVM is a family of positive semidefinite effects that sum to the identity.",
+      "id": "finite-povm-pairs",
+      "lean_fragment": "def concealmentKernelPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two POVMs $F$ and $G$ on outcome sets $\\Omega$ and $\\Lambda$ are compatible if a joint POVM $(J_{ab})_{(a,b)\\in\\Omega\\times\\Lambda}$ has marginals $F_a=\\sum_b J_{ab}$ and $G_b=\\sum_a J_{ab}$.",
+      "id": "joint-povm",
+      "lean_fragment": "def concealmentKernelCompatible {d : ℕ} {Ω Λ : Type} [Fintype Ω] [Fintype Λ]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) (N : Λ → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  concealmentKernelPOVM M ∧ concealmentKernelPOVM N ∧\n    ∃ J : Ω × Λ → Matrix (Fin d) (Fin d) ℂ,\n      concealmentKernelPOVM J ∧\n        (∀ a, ∑ b, J (a, b) = M a) ∧ (∀ b, ∑ a, J (a, b) = N b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair $(M,N)$ is concealed by $\\mathcal E_i$ relative to $\\mathcal T_i$ when some such compatible pair $F,G$ on the output space satisfies\n$$\n\\operatorname{Tr}(F_a\\mathcal E_i(\\rho))=\\operatorname{Tr}(M_a\\mathcal E_i(\\rho)),\n\\qquad\n\\operatorname{Tr}(G_b\\mathcal E_i(\\rho))=\\operatorname{Tr}(N_b\\mathcal E_i(\\rho))\n$$\nfor all $\\rho\\in\\mathcal T_i$ and all outcomes $a\\in\\Omega$, $b\\in\\Lambda$.",
+      "id": "exact-concealment",
+      "lean_fragment": "  ∃ F : Ω → Matrix (Fin dout) (Fin dout) ℂ,\n  ∃ G : Λ → Matrix (Fin dout) (Fin dout) ℂ,\n    concealmentKernelCompatible F G ∧\n      (∀ ρ ∈ T, ∀ a,\n        trace (F a * concealmentKernelChannel K ρ) =\n          trace (M a * concealmentKernelChannel K ρ)) ∧\n      (∀ ρ ∈ T, ∀ b,\n        trace (G b * concealmentKernelChannel K ρ) =\n          trace (N b * concealmentKernelChannel K ρ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that for every pair of finite outcome sets $\\Omega,\\Lambda$ and every POVM pair $M=(M_a)_{a\\in\\Omega}$, $N=(N_b)_{b\\in\\Lambda}$ on $H_{\\mathrm{out}}$, the pair $(M,N)$ is concealed by $\\mathcal E_1$ relative to $\\mathcal T_1$ if and only if it is concealed by $\\mathcal E_2$ relative to $\\mathcal T_2$.",
+      "id": "concealment-equivalence",
+      "lean_fragment": "    (∀ (Ω Λ : Type) [Fintype Ω] [Fintype Λ]\n      (M : Ω → Matrix (Fin dout) (Fin dout) ℂ)\n      (N : Λ → Matrix (Fin dout) (Fin dout) ℂ),\n      concealmentKernelPOVM M → concealmentKernelPOVM N →\n      (concealmentKernelConcealed K₁ T₁ M N ↔ concealmentKernelConcealed K₂ T₂ M N)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its Heisenberg adjoint acts by $\\mathcal E_i^\\dagger(A)=\\sum_j K_{ij}^\\dagger A K_{ij}$. The kernel in the question consists of Hermitian $A$ with $\\mathcal E_i^\\dagger(A)=0$.",
+      "id": "hermitian-adjoint-kernel",
+      "lean_fragment": "def concealmentKernelAdjoint {din dout : ℕ} {κ : Type} [Fintype κ]\n    (K : κ → Matrix (Fin dout) (Fin din) ℂ) : Set (Matrix (Fin dout) (Fin dout) ℂ) :=\n  {A | A.IsHermitian ∧ (∑ j, (K j)ᴴ * A * K j) = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the kernels of the two Heisenberg adjoints coincide as subspaces of $\\operatorname{Herm}(H_{\\mathrm{out}})$?\n$$\n\\ker(\\mathcal E_1^\\dagger)=\\ker(\\mathcal E_2^\\dagger).\n$$",
+      "id": "necessity",
+      "lean_fragment": "    (∀ (Ω Λ : Type) [Fintype Ω] [Fintype Λ]\n      (M : Ω → Matrix (Fin dout) (Fin dout) ℂ)\n      (N : Λ → Matrix (Fin dout) (Fin dout) ℂ),\n      concealmentKernelPOVM M → concealmentKernelPOVM N →\n      (concealmentKernelConcealed K₁ T₁ M N ↔ concealmentKernelConcealed K₂ T₂ M N)) →\n    concealmentKernelAdjoint K₁ = concealmentKernelAdjoint K₂",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8d317d7d432f0bcf0695e3bade695f1b6c74b1f7",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the affirmative implication for two channels with a common output but independent inputs. It assumes agreement on every finite-outcome POVM pair and concludes equality of the Hermitian adjoint kernels.",
+      "credit": "Mohd Asad Siddiqui and Zizhu Wang proved sufficiency in Theorem III.6 and asked the converse on page 6 of arXiv:2607.11762v2. The fixed TrureTuring declaration ConcealmentKernelNecessityRefutation.result gives the qubit disproof.",
+      "motivation": "The adjoint kernel records Hermitian directions invisible to channel-output statistics. The paper asks whether knowing all concealed pairs is enough to recover that kernel.",
+      "statement": "Let $\\mathcal E_i:\\mathcal L(H_{\\mathrm{in},i})\\to\\mathcal L(H_{\\mathrm{out}})$ for $i=1,2$ be quantum channels with a common finite-dimensional complex output space. For each channel, fix a tomographically complete family $\\mathcal T_i$ of input states.\n\nSuppose that for every pair of finite outcome sets $\\Omega,\\Lambda$ and every POVM pair $M=(M_a)_{a\\in\\Omega}$, $N=(N_b)_{b\\in\\Lambda}$ on $H_{\\mathrm{out}}$, the pair $(M,N)$ is concealed by $\\mathcal E_1$ relative to $\\mathcal T_1$ if and only if it is concealed by $\\mathcal E_2$ relative to $\\mathcal T_2$. Must the kernels of the two Heisenberg adjoints coincide as subspaces of $\\operatorname{Herm}(H_{\\mathrm{out}})$?\n$$\n\\ker(\\mathcal E_1^\\dagger)=\\ker(\\mathcal E_2^\\dagger).\n$$",
+      "title": "Does concealment-equivalence determine the adjoint kernel of a quantum channel?"
+    },
+    "zh": {
+      "contribution": "冻结命题固定必要性的肯定回答。共享输出的两个信道各自带有层析完备的输入态族，前件比较每对有限结果 POVM 的遮蔽，后件断言两个厄米伴随核相等。",
+      "credit": "Mohd Asad Siddiqui 与王子竹在 arXiv:2607.11762v2 的定理 III.6 中证明充分性，并在第 6 页询问逆向。TrureTuring 的固定声明 ConcealmentKernelNecessityRefutation.result 给出量子比特否证。",
+      "motivation": "伴随核记录信道输出统计看不到的厄米方向。原文问，知道全部被遮蔽的测量对能否找回这个核。",
+      "statement": "设 $\\mathcal E_i:\\mathcal L(H_{\\mathrm{in},i})\\to\\mathcal L(H_{\\mathrm{out}})$（$i=1,2$）是共享一个有限维复输出空间的两个量子信道。对每个信道，固定一个层析完备的输入态族 $\\mathcal T_i$。\n\n假设对任意有限结果集 $\\Omega,\\Lambda$ 和 $H_{\\mathrm{out}}$ 上任意一对正算子值测度（POVM）$M=(M_a)_{a\\in\\Omega}$、$N=(N_b)_{b\\in\\Lambda}$，$(M,N)$ 相对于 $\\mathcal T_1$ 被 $\\mathcal E_1$ 遮蔽，当且仅当它相对于 $\\mathcal T_2$ 被 $\\mathcal E_2$ 遮蔽。两个海森堡伴随的核作为 $\\operatorname{Herm}(H_{\\mathrm{out}})$ 的子空间是否必然相同？\n$$\n\\ker(\\mathcal E_1^\\dagger)=\\ker(\\mathcal E_2^\\dagger).\n$$",
+      "title": "量子信道的操作性遮蔽等价能否确定其伴随的核？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071031-5504-SiddiquiWangConcealmentKernelNecessity",
+  "review_scope": {
+    "boundary_cases": "单结果和不同结果数纳入同一量化。正维输出的空结果族不满足归一化。零维可作为代数边界沿用同一公式。",
+    "correspondence": {
+      "conclusion": "两个海森堡伴随在共同输出厄米空间上的核作为集合相等。",
+      "correspondence": "定理 II.3 说明对每个信道，完备输入族上的统计匹配等价于相应效应的伴随像相等。第 45–58 行固定论文在充分性定理后提出的必要性。",
+      "definitions": "§II.A–B 定义有限维 CPTP 信道、厄米伴随核、层析完备、POVM、相容和精确统计遮蔽。Target 第 6–43 行给出对应矩阵定义。",
+      "hypotheses": "两个有限维信道共享输出，各有保迹 Kraus 表示和完整输入层析，对任意有限结果集上的有效 POVM 对具有相同遮蔽状态。",
+      "reviewer": "site-review-UN5pmNFsmSfOO7hZ-__xtU8Do_jysJrppX2adAH67EM",
+      "scope": "精确、单次、有限维且有限结果的设置。高维正回缩存在性及辅助系统、测试器或多次使用属于另行定位的问题。",
+      "source_statement": "arXiv:2607.11762v2 第 6 页 §III.C，定理 III.6 证明后的段落，问伴随核相同是否为遮蔽等价的必要条件。"
+    },
+    "dependencies": "Target 只导入 Mathlib。原文对应使用 Remark II.1、Definition II.2、Theorem II.3 和 §III.C。引用否证使用固定 TrureTuring 声明及 dual_kraus。",
+    "domains": "有限维复矩阵表示输入及共同输出空间，矩形 Kraus 矩阵从各自输入到输出，两个结果类型均有限，层析张成取实数域。",
+    "nonvacuity": "恒等信道给出合法归一化数据，上游反例用两条量子比特信道和全体密度矩阵，使全部 POVM 对上的遮蔽等价确实成立。",
+    "preparer": "site-publication-8d317d7d432f0bcf0695e3bade695f1b6c74b1f7",
+    "reviewer": "site-review-UN5pmNFsmSfOO7hZ-__xtU8Do_jysJrppX2adAH67EM",
+    "source_sha256": "389eb9c359d43362e8e9e87e79206800bb5ee861e39e7cb631722e6dd77d84a8",
+    "target_digest": "cb73a19d38a6eb3d29e2e05972ce7a1e5b4094fc45f12b22a468524f0181c86d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohd Asad Siddiqui",
+      "Zizhu Wang"
+    ],
+    "locator": "Printed and PDF p. 6, §III.C (“Kernel invariance and channel ordering”), the paragraph immediately after the proof of Theorem III.6. “Whether equality of adjoint kernels is also necessary for concealment-equivalence remains open.”",
+    "path": "README.md",
+    "prior_credit": "Siddiqui and Wang establish sufficiency in Theorem III.6 and ask about necessity immediately after its proof. TrureTuring refutes necessity using two qubit channels in D5.S3.Quantum.QuantumChannels.ConcealmentKernelNecessityRefutation.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "8d317d7d432f0bcf0695e3bade695f1b6c74b1f7",
+    "sha256": "389eb9c359d43362e8e9e87e79206800bb5ee861e39e7cb631722e6dd77d84a8"
+  },
+  "source_digest": "389eb9c359d43362e8e9e87e79206800bb5ee861e39e7cb631722e6dd77d84a8",
+  "sources": {
+    "README.md": {
+      "sha256": "389eb9c359d43362e8e9e87e79206800bb5ee861e39e7cb631722e6dd77d84a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\nopen Matrix\n\ndef concealmentKernelPOVM {d : ℕ} {Ω : Type} [Fintype Ω]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (M a).PosSemidef) ∧ ∑ a, M a = 1\n\ndef concealmentKernelCompatible {d : ℕ} {Ω Λ : Type} [Fintype Ω] [Fintype Λ]\n    (M : Ω → Matrix (Fin d) (Fin d) ℂ) (N : Λ → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  concealmentKernelPOVM M ∧ concealmentKernelPOVM N ∧\n    ∃ J : Ω × Λ → Matrix (Fin d) (Fin d) ℂ,\n      concealmentKernelPOVM J ∧\n        (∀ a, ∑ b, J (a, b) = M a) ∧ (∀ b, ∑ a, J (a, b) = N b)\n\ndef concealmentKernelTomography {d : ℕ} (T : Set (Matrix (Fin d) (Fin d) ℂ)) : Prop :=\n  (∀ ρ ∈ T, ρ.PosSemidef ∧ trace ρ = 1) ∧\n    Submodule.span ℝ T = selfAdjoint.submodule ℝ (Matrix (Fin d) (Fin d) ℂ)\n\nnoncomputable def concealmentKernelChannel {din dout : ℕ} {κ : Type} [Fintype κ]\n    (K : κ → Matrix (Fin dout) (Fin din) ℂ) (ρ : Matrix (Fin din) (Fin din) ℂ) :\n    Matrix (Fin dout) (Fin dout) ℂ :=\n  ∑ j, K j * ρ * (K j)ᴴ\n\ndef concealmentKernelConcealed {din dout : ℕ} {κ Ω Λ : Type}\n    [Fintype κ] [Fintype Ω] [Fintype Λ]\n    (K : κ → Matrix (Fin dout) (Fin din) ℂ) (T : Set (Matrix (Fin din) (Fin din) ℂ))\n    (M : Ω → Matrix (Fin dout) (Fin dout) ℂ)\n    (N : Λ → Matrix (Fin dout) (Fin dout) ℂ) : Prop :=\n  ∃ F : Ω → Matrix (Fin dout) (Fin dout) ℂ,\n  ∃ G : Λ → Matrix (Fin dout) (Fin dout) ℂ,\n    concealmentKernelCompatible F G ∧\n      (∀ ρ ∈ T, ∀ a,\n        trace (F a * concealmentKernelChannel K ρ) =\n          trace (M a * concealmentKernelChannel K ρ)) ∧\n      (∀ ρ ∈ T, ∀ b,\n        trace (G b * concealmentKernelChannel K ρ) =\n          trace (N b * concealmentKernelChannel K ρ))\n\ndef concealmentKernelAdjoint {din dout : ℕ} {κ : Type} [Fintype κ]\n    (K : κ → Matrix (Fin dout) (Fin din) ℂ) : Set (Matrix (Fin dout) (Fin dout) ℂ) :=\n  {A | A.IsHermitian ∧ (∑ j, (K j)ᴴ * A * K j) = 0}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (din₁ din₂ dout : ℕ) (κ₁ κ₂ : Type) [Fintype κ₁] [Fintype κ₂]\n    (K₁ : κ₁ → Matrix (Fin dout) (Fin din₁) ℂ)\n    (K₂ : κ₂ → Matrix (Fin dout) (Fin din₂) ℂ),\n    (∑ j, (K₁ j)ᴴ * K₁ j) = 1 → (∑ j, (K₂ j)ᴴ * K₂ j) = 1 →\n    ∀ (T₁ : Set (Matrix (Fin din₁) (Fin din₁) ℂ))\n      (T₂ : Set (Matrix (Fin din₂) (Fin din₂) ℂ)),\n    concealmentKernelTomography T₁ → concealmentKernelTomography T₂ →\n    (∀ (Ω Λ : Type) [Fintype Ω] [Fintype Λ]\n      (M : Ω → Matrix (Fin dout) (Fin dout) ℂ)\n      (N : Λ → Matrix (Fin dout) (Fin dout) ℂ),\n      concealmentKernelPOVM M → concealmentKernelPOVM N →\n      (concealmentKernelConcealed K₁ T₁ M N ↔ concealmentKernelConcealed K₂ T₂ M N)) →\n    concealmentKernelAdjoint K₁ = concealmentKernelAdjoint K₂\n",
+    "state": "preparing",
+    "target_digest": "cb73a19d38a6eb3d29e2e05972ce7a1e5b4094fc45f12b22a468524f0181c86d"
+  },
+  "target_id": "proposition"
+}
