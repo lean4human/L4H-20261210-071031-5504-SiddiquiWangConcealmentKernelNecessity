@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "论文只写有限维。Lean 的零维是代数边界。零维输出时归一化排除正维输入，输出算子空间只有零。",
+      "clause": "channels",
+      "conclusion": "两个信道可有不同输入，只需共享输出空间，以便在同一算子域上比较测量与伴随核。",
+      "definitions": "复矩阵 K 的行标对应共同输出，列标对应各自输入。第 21–24 行以有限 Kraus 和定义信道作用。",
+      "dependencies": "目标使用 Mathlib 的复矩阵、有限求和和共轭转置。有限维 Kraus 表示将这些数据与原文的 CPTP 定义对应。",
+      "hypotheses": "两个 Kraus 族分别满足保迹归一化。有限维中此表示给出完全正且保迹的映射，并覆盖论文的通道类。",
+      "nonvacuity": "正维恒等信道的单项 Kraus 族满足归一化。上游反例使用两组非平凡的二阶 Kraus 矩阵。",
+      "quantifiers": "对两个输入维数、共同输出维数、两个独立的有限 Kraus 指标类型及其矩阵族全称量化。",
+      "scope_and_credit": "第 2–3 页 §II.A、Remark II.1 给出有限维和 CPTP 设置，第 6 页定理 III.6 要求共同输出空间。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正维输入的厄米空间包含非零单位元，因此空探针集不满足张成。零维输入只有空密度族，且它张成零空间。",
+      "clause": "input-tomography",
+      "conclusion": "第 3 页定理 II.3 说明完整实张成使探针上的迹等式对应于厄米效应差的伴随像为零。",
+      "definitions": "合法探针是半正定且迹为一的矩阵，层析完备用探针集的实张成等于输入厄米子模表示。",
+      "dependencies": "Lean 使用 Mathlib 的 PosSemidef、trace、实子模张成和 selfAdjoint.submodule 表示原文条件。",
+      "hypotheses": "两个输入空间各自满足密度和张成条件。命题没有要求两个探针族相同，也没有限制探针数。",
+      "nonvacuity": "固定上游反例取全体量子比特密度矩阵，引用 all_density_tomographically_complete 确认张成条件。",
+      "quantifiers": "第 50–52 行分别全称量化两个输入态集合，密度条件对每个成员逐一检查。",
+      "scope_and_credit": "第 3 页 §II.A 明确选实张成，Remark II.1 列出层析完备假设。两个输入族在完备时不影响遮蔽判据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正维输出下，空结果族的空和为零，因而无法通过单位元归一化。零维边界由同一等式覆盖。",
+      "clause": "finite-povm-pairs",
+      "conclusion": "在每个有限结果集组合上建立有效的原始测量对范围，随后比较这两列效应的遮蔽状态。",
+      "definitions": "一个 POVM 的每项效应为半正定矩阵，且所有效应之和等于输出空间上的恒等矩阵。",
+      "dependencies": "有限求和和矩阵半正定来自 Mathlib，声明使用 Fintype 表示有限结果集。",
+      "hypotheses": "遮蔽比较在两个原始对象都满足 POVM 条件时进行。该条件允许相容与不相容的测量对。",
+      "nonvacuity": "任一正维输出都允许单结果恒等效应 POVM，也允许一般多结果效应族。",
+      "quantifiers": "第 53–56 行对每两个有限结果类型及其全部输出效应族量化，并分别检验两个 POVM 条件。",
+      "scope_and_credit": "第 2 页 §II.A 给出定义，第 6 页 §III.C 先对任意固定有限结果集定义相应的遮蔽集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单结果或结果数不等仍使用同一个边缘定义，正维时空结果类型由 POVM 归一化排除。",
+      "clause": "joint-povm",
+      "conclusion": "该谓词表达两个候选代表在共同输出空间上可由一项联合测量实现。",
+      "definitions": "联合族本身为 POVM。沿第二坐标求和得 F，沿第一坐标求和得 G。",
+      "dependencies": "该定义以同一 POVM 谓词约束两个边缘与联合族，且依赖有限和。",
+      "hypotheses": "两个代表保留原来各自的结果类型。边缘等式使用同一联合族并同时成立。",
+      "nonvacuity": "任意 POVM 与一个单结果恒等 POVM 可以配对，原效应在其乘积索引上即给出一个联合见证。",
+      "quantifiers": "相容要求存在同一个 Ω×Λ 上的联合 POVM，两条边缘条件各自逐项量化。",
+      "scope_and_credit": "第 2 页 §II.A 的 Notation 区分原始对 M、N 与相容代表 F、G，并标明联合效应的边缘。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相容的原始对可直接充当自己的见证。结果的两组全称量词独立，对边界沿用同一公式。",
+      "clause": "exact-concealment",
+      "conclusion": "一个同时满足两组迹等式的相容见证恰好构成定义 II.2 所说的相对于该输入族的遮蔽。",
+      "definitions": "在同一输出 Eᵢ(ρ) 上逐项比较 Fₐ 与 Mₐ、Gᵦ 与 Nᵦ 的两组精确统计。",
+      "dependencies": "两个精确迹等式调用 Kraus 信道和联合 POVM 定义。它们与第 3 页定义 II.2 对应。",
+      "hypotheses": "代表须为相容的输出 POVM，结果索引保持一致，输入态来自当前信道的探针集合。",
+      "nonvacuity": "单结果恒等测量对具有显式相容见证。固定量子比特反例对任意有效有限结果测量对提供遮蔽。",
+      "quantifiers": "每信道每测量对先存在一组相容代表 F、G，再对所有探针态和各自所有结果检查迹等式。",
+      "scope_and_credit": "这里采用原文精确、单次信道输出统计的定义。有效测量的相容性、近似遮蔽和辅助系统属于论文的另一些问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个输入维数和探针族可以相同，这是全称命题允许的一个特化。正维输出的空结果被前件守卫排除。",
+      "clause": "concealment-equivalence",
+      "conclusion": "整个逐对遮蔽等价是必要性命题的前件，它同时涵盖全部有限结果集与 POVM 对。",
+      "definitions": "逐对的双向蕴含表达每组有限结果集下遮蔽集合的外延相等，两个谓词各用对应的输入族。",
+      "dependencies": "定理 II.3 把层析完备探针上的匹配化成伴随像相等，从而说明选择独立完备族的合理性。",
+      "hypotheses": "只有有效的目标 M、N 受比较。两个信道的相容代表及探针族可以各自选择。",
+      "nonvacuity": "上游量子比特反例对两信道的每一对有效测量都给出遮蔽，因此等价前件确实能满足。",
+      "quantifiers": "对每一组选定的有限结果类型及每一对有效输出 POVM 检查两个遮蔽谓词的双向蕴含。",
+      "scope_and_credit": "第 6 页定理 III.6 将核相等推出遮蔽等价。作者随后以这个等价为前提询问核相等。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零矩阵总在两个核中。伴随单射时厄米核为平凡核，目标允许单射和非单射的情形。",
+      "clause": "hermitian-adjoint-kernel",
+      "conclusion": "以两个底层集合相等表达输出厄米空间内的两个线性子空间成员完全相同。",
+      "definitions": "成员必须厄米且伴随像为零，伴随的 Kraus 和将共轭转置放在 A 的左侧。",
+      "dependencies": "第 3 页迹配对刻画给出伴随 Kraus 和，上游 dual_kraus 为解答桥接提供同一等式。",
+      "hypotheses": "两个核共用同一个输出域，分别使用各自的 Kraus 族，并将厄米性与零像条件合取。",
+      "nonvacuity": "固定否证使用厄米 Pauli Z，它的去极化伴随像是零，去相位伴随像是非零的 Z。",
+      "quantifiers": "核成员是共同输出空间中的单个矩阵 A。其伴随像落在该信道各自的输入空间。",
+      "scope_and_credit": "第 2 页 §II.A 明确将论文记号 ker(E†) 保留给限制在厄米输出算子上的核。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许将两输入维数取同一个量子比特维数，并将两个探针集合取同一个完备族。",
+      "clause": "necessity",
+      "conclusion": "冻结命题固定必要性的肯定蕴含。验证其否定即回答原文提出的是否问题。",
+      "definitions": "遮蔽等价是逐对遮蔽状态一致，结论是共同输出中两个厄米伴随核的集合相等。",
+      "dependencies": "目标只导入 Mathlib。解答借同输入特化以及两个对应引理调用固定上游的 result。",
+      "hypotheses": "假定两组保迹条件、两组层析条件以及全部有效有限结果 POVM 对上的遮蔽等价。",
+      "nonvacuity": "固定反例使保迹、层析和全部测量对上的遮蔽等价都成立，而两个核在 Pauli Z 的成员关系上有别。",
+      "quantifiers": "整个命题对归一化信道和完备探针族全称量化，前件在内部量化所有有限结果测量对。",
+      "scope_and_credit": "Siddiqui 与 Wang 证明充分性并在第 6 页提出必要性。TrureTuring 的固定声明提供正式否证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b77c38a7ec9eca20269e4a4834d716fc7316db645e110bffd48742fa51ed3ef",
+  "repository": "lean4human/L4H-20261210-071031-5504-SiddiquiWangConcealmentKernelNecessity",
+  "reviewer_operation": "site-review-UN5pmNFsmSfOO7hZ-__xtU8Do_jysJrppX2adAH67EM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "八个条款覆盖定理 III.6 后必要性提问的完整命题。逐项对应两个信道的有限维定义域与保迹 Kraus 归一化、两个完备输入族、所有有效有限结果 POVM 对、相容代表及其精确统计、遮蔽的逐对等价、厄米伴随核与结论方向。原文定义 II.2 与定理 II.3 共同确定该范围。已核对定理 III.6 的充分性及固定 TrureTuring 否证的独立归属。",
+  "source_digest": "389eb9c359d43362e8e9e87e79206800bb5ee861e39e7cb631722e6dd77d84a8",
+  "target_id": "proposition"
+}
